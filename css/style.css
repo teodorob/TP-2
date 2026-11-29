@@ -5,6 +5,9 @@
    ========================================================= */
 
 /* 1. Tokens ------------------------------------------------ */
+  /* Paleta, tipografías, medidas y curvas de animación centrales del
+     sistema de diseño: se declaran una sola vez acá y se reutilizan
+     en todo el sitio con var(--token), en vez de repetir valores sueltos. */
 :root {
   --rojo: #FC231B;
   --amarillo: #EBCA26;
@@ -15,11 +18,17 @@
   --f-titulo: "Anton", Impact, sans-serif;
   --f-texto: "Montserrat", system-ui, sans-serif;
 
+  /* --gutter: margen lateral fluido de todas las secciones. --nav-h: alto
+     de la navbar (para que el contenido no quede tapado detrás de ella).
+     --ease/--ease-out: curvas propias, reutilizadas por CSS y por los
+     tweens de GSAP en java.js. */
   --gutter: clamp(1.5rem, 6.5vw, 7.5rem);
   --nav-h: 4.75rem;
   --ease: cubic-bezier(.65, 0, .35, 1);
   --ease-out: cubic-bezier(.22, 1, .36, 1);
 
+  /* Escala tipográfica fluida: clamp(mínimo, preferido, máximo) crece
+     sola con el viewport, sin necesitar un @media distinto por tamaño. */
   --t-s: .875rem;
   --t-m: 1rem;
   --t-l: clamp(1.0625rem, 1.3vw, 1.3rem);
@@ -29,12 +38,17 @@
 }
 
 /* 2. Temas: cada sección combina la paleta distinto --------- */
+/* Cada <section> trae data-theme="rojo|amarillo|crema|negro" en el HTML;
+   acá se traduce ese atributo a 4 variables derivadas (--bg/--fg/--acc/
+   --misreg) que el resto de este archivo consume. Para que una sección
+   cambie de paleta completa alcanza con cambiar un atributo del HTML. */
 [data-theme="rojo"]     { --bg: var(--rojo);     --fg: var(--negro); --acc: var(--crema);    --misreg: var(--amarillo); }
 [data-theme="amarillo"] { --bg: var(--amarillo); --fg: var(--negro); --acc: var(--rojo);     --misreg: var(--rojo); }
 [data-theme="crema"]    { --bg: var(--crema);    --fg: var(--negro); --acc: var(--rojo);     --misreg: var(--rojo); }
 [data-theme="negro"]    { --bg: var(--negro);    --fg: var(--crema); --acc: var(--amarillo); --misreg: var(--rojo); }
 
 /* 3. Base -------------------------------------------------- */
+/* Reset mínimo del documento + tipografía y color de fondo por defecto. */
 body {
   margin: 0;
   overflow-x: clip;
@@ -56,13 +70,19 @@ body::after {
   opacity: .16;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
 }
+/* Color del texto al seleccionarlo: es un estado del navegador, no de
+   contenido, por eso no depende del tema de la sección. */
 ::selection { background: var(--amarillo); color: var(--negro); }
 
+/* .sec = contenedor base de TODAS las secciones del sitio (home e internas).
+   position:relative porque varias necesitan un pseudo-elemento o un
+   .sec__shade absoluto encima (sistema de "capas", ver más abajo). */
 .sec {
   position: relative;
   background: var(--bg);
   color: var(--fg);
 }
+/* Saca el margen por defecto de los elementos de texto nativos del navegador. */
 .sec :is(h1, h2, h3, h4, p, ul, ol, dl, dd, figure) { margin-block: 0; }
 
 /* Fondos rojos con textura de pared teñida */
@@ -79,6 +99,10 @@ body::after {
 }
 
 /* Capas: sombra que oscurece la sección cuando la siguiente se le apoya encima */
+/* .sec__shade: <div> que java.js inserta dinámicamente dentro de cada
+   sección con [data-layer] (sistema de "pin" con gsap.matchMedia()).
+   Arranca en opacity:0 y sube a 1 mientras la sección siguiente se le
+   "apoya" encima, dando el efecto de que una tapa a la otra. */
 .sec__shade {
   position: absolute;
   inset: 0;
@@ -87,15 +111,22 @@ body::after {
   opacity: 0;
   pointer-events: none;
 }
+/* .pin-gap: otro <div> que inserta java.js para ocupar el espacio que deja
+   una sección con position:fixed mientras dura el pin, y que el resto del
+   documento no "salte". No se ve (pointer-events:none) pero sostiene el alto. */
 .pin-gap { pointer-events: none; }
+/* Solo en escritorio (≥768px) el sistema de pin de java.js necesita que
+   cada sección con [data-layer] mida, como mínimo, una pantalla completa. */
 @media (min-width: 768px) {
   .sec[data-layer]:not(.pie) { min-height: 100svh; }
 }
 .sec :is(ul, ol) { padding: 0; list-style: none; }
 
 /* 4. Tipografía -------------------------------------------- */
-.t-display,
-.badeen-display-regular {
+/* .t-display / .t-titulo: las dos familias de título del proyecto, mapeadas
+   a --f-display/--f-titulo (ver Tokens). El texto de lectura no tiene clase
+   propia: usa var(--f-texto), ya puesto como fuente del body. */
+.t-display {
   font-family: var(--f-display);
   font-weight: 400;
   font-style: normal;
@@ -103,23 +134,25 @@ body::after {
   letter-spacing: -.005em;
   text-transform: uppercase;
 }
-.t-titulo,
-.anton-regular {
+.t-titulo {
   font-family: var(--f-titulo);
   font-weight: 400;
   font-style: normal;
   line-height: .95;
   text-transform: uppercase;
 }
-.montserrat { font-family: var(--f-texto); font-optical-sizing: auto; }
 
 .t-h2   { font-size: var(--t-h2); }
 .t-h3   { font-size: var(--t-h3); }
 .t-lead { font-size: var(--t-l); line-height: 1.55; font-weight: 500; max-width: 42ch; }
 
+/* [data-fit-box]/[data-fit]: hooks que usa fitAll() en java.js para calcular,
+   en runtime, un font-size que haga que el texto ocupe todo el contenedor. */
 [data-fit-box] { font-size: var(--fs, 16vw); }
 [data-fit] { display: inline-block; white-space: nowrap; }
 
+/* .line: envoltorio que oculta el overflow de una palabra/línea para poder
+   "deslizarla" hacia arriba con GSAP (usado en el hero y en ok-hero__title). */
 .line {
   display: block;
   overflow: hidden;
@@ -135,6 +168,11 @@ body::after {
   isolation: isolate;
 }
 .misreg::before {
+  /* content se declara dos veces a propósito, no es un error: la primera es
+     el valor de respaldo (duplica el texto real); la segunda declaración,
+     soportada por navegadores más nuevos, agrega texto alternativo vacío
+     (la sintaxis content: ... / "";) para marcar ese duplicado visual como
+     decorativo ante lectores de pantalla. Gana la última declaración. */
   content: attr(data-text);
   content: attr(data-text) / "";
   position: absolute;
@@ -157,6 +195,9 @@ body::after {
   background-image: radial-gradient(color-mix(in srgb, var(--crema) 28%, transparent) 0 1px, transparent 1.6px);
   background-size: 6px 6px;
 }
+/* .duotono: miniatura en blanco y negro que recupera color al pasar el
+   mouse (hito, pane-item, id-fig); el cambio de filtro vive en la regla
+   :hover de cada componente, acá solo se define la transición. */
 .duotono img {
   filter: grayscale(1) contrast(1.15);
   mix-blend-mode: multiply;
@@ -164,6 +205,8 @@ body::after {
 }
 
 /* Links y botones */
+/* .lnk: link subrayado con un "wipe" (el trazo se contrae/expande desde la
+   izquierda), hecho con un gradiente de fondo en vez de un pseudo-elemento. */
 .lnk {
   display: inline-block;
   font-weight: 600;
@@ -174,6 +217,8 @@ body::after {
 }
 .lnk:hover { background-position: 100% 100%; background-size: 0% 2px; }
 
+/* .btn-pr: botón con borde; --fill es la variante invertida. Ambas
+   intercambian fondo/texto en :hover. */
 .btn-pr {
   display: inline-flex;
   align-items: center;
@@ -190,6 +235,8 @@ body::after {
 .btn-pr--fill { background: var(--fg); color: var(--bg); }
 .btn-pr--fill:hover { background: transparent; color: var(--fg); }
 
+/* .redondo: punto decorativo reutilizado entre palabras del marquee y
+   como separador en la discografía. */
 .redondo {
   display: inline-block;
   flex: none;
@@ -200,6 +247,8 @@ body::after {
 }
 
 /* 5. Navegación fija --------------------------------------- */
+/* Estética propia de la navbar de Bootstrap (ver también frameworks.css,
+   que define las variables --bs-navbar-/--bs-dropdown del componente). */
 .nav-pr {
   min-height: var(--nav-h);
   background: var(--negro);
@@ -218,6 +267,9 @@ body::after {
   transition: transform 1s var(--ease-out);
 }
 .nav-pr__logo:hover img { transform: rotate(-8deg) scale(1.04); }
+/* Subrayado animado del link activo/hover: una barra que crece desde la
+   izquierda con un pseudo-elemento ::before, en vez de text-decoration,
+   para poder controlar la curva y duración de la animación. */
 .nav-pr .nav-link {
   position: relative;
   font-size: .9375rem;
@@ -242,6 +294,8 @@ body::after {
   transform: scaleX(1);
   transform-origin: left;
 }
+/* El menú desplegable entra con una animación propia (@keyframes dd-in),
+   disparada por la misma clase .show que agrega el JS de Bootstrap. */
 .nav-pr .dropdown-menu {
   margin-top: .5rem;
 }
@@ -256,6 +310,8 @@ body::after {
 }
 
 /* 6. Cortina de transición entre páginas -------------------- */
+/* Markup de pantalla completa que java.js anima (bloque D6 del script):
+   sube una franja al salir de una página y la baja al entrar a la siguiente. */
 .curtain {
   position: fixed;
   inset: 0;
@@ -303,6 +359,8 @@ body::after {
 }
 .hero__title { display: block; }
 .hero__row { display: flex; align-items: stretch; gap: .06em; }
+/* Fondo de semitono + blanco y negro (duotono) alrededor del video, para
+   que se vea como una lámina impresa y no como una foto a color. */
 .hero__media {
   position: relative;
   flex: 1;
@@ -348,6 +406,9 @@ body::after {
   padding-block: clamp(.85rem, 1.6vw, 1.4rem);
   border-block: 2px solid var(--negro);
 }
+/* El HTML repite .marquee__group dos veces seguidas (ver index.html);
+   java.js desliza .marquee__track con gsap.ticker y, al llegar a la mitad
+   del ancho total, reinicia la posición: eso da el loop infinito. */
 .marquee__track { display: flex; width: max-content; will-change: transform; }
 .marquee__group {
   display: flex;
@@ -396,10 +457,12 @@ body::after {
 
 /* Recorrido con línea de tiempo */
 .recorrido { padding-block: clamp(6rem, 12vw, 10rem); }
-.recorrido__head { align-items: flex-end; }
 .recorrido__intro { margin-top: clamp(2.5rem, 5vw, 4rem) !important; }
 .recorrido__h3 { font-size: var(--t-h3); margin-bottom: 1rem !important; }
 
+/* .timeline__rail es la línea vertical de fondo; .timeline__fill es una
+   copia superpuesta que java.js escala en el eje Y (scaleY) según cuánto
+   se scrolleó la sección, dando el efecto de "llenado" progresivo. */
 .timeline {
   --tl-pad: clamp(2.5rem, 6vw, 5.5rem);
   position: relative;
@@ -421,6 +484,10 @@ body::after {
   transform-origin: top;
   transform: scaleY(0);
 }
+/* .hito: cada tarjeta de la línea de tiempo. .hito__dot se ubica con un
+   cálculo en base a --tl-pad para quedar centrado sobre el riel. La clase
+   .is-active (que agrega java.js con ScrollTrigger) dispara su cambio de
+   color y la aparición del texto (.hito__body, más abajo). */
 .hito {
   position: relative;
   padding-block: clamp(2.25rem, 4.5vw, 4rem);
@@ -486,6 +553,9 @@ body::after {
   justify-content: center;
   padding-block: calc(var(--nav-h) + 3rem) clamp(4rem, 8vw, 7rem);
 }
+/* .tabs-pr: lista de "solapas" de Bootstrap (tabs) con estética propia.
+   .tabs-pr__bar es la barrita que java.js reposiciona debajo del botón
+   activo en cada cambio de pestaña (eventos show.bs.tab/shown.bs.tab). */
 .sec .tabs-pr {
   position: relative;
   display: flex;
@@ -518,6 +588,7 @@ body::after {
   background: var(--acc);
   pointer-events: none;
 }
+/* .pane-item: cada tarjeta dentro de una solapa (imagen + título + texto). */
 .pane-item {
   display: block;
   text-decoration: none;
@@ -566,9 +637,6 @@ body::after {
 }
 .foto > .container-fluid { width: 100%; }
 .foto__h { font-size: clamp(3rem, 9vw, 9rem); line-height: .9; color: var(--rojo); text-shadow: 0 0 .06em color-mix(in srgb, var(--crema) 90%, transparent), 0 0 .015em var(--crema); }
-.foto__par { display: block; }
-.foto__linea { display: block; width: max-content; white-space: nowrap; }
-.foto__linea--mini { font-size: .4em; }
 .foto__nota {
   max-width: 30rem;
   margin-left: auto;
@@ -582,6 +650,9 @@ body::after {
   .foto__nota { margin-bottom: calc(clamp(2.5rem, 5vw, 4.5rem) - 1.25rem); }
 }
 .foto__nota p { margin-bottom: 1.25rem !important; }
+/* En mobile la sección deja de ocupar una pantalla completa y pasa a altura
+   automática, con la misma foto reacomodada (background-size/position
+   distintos) en vez de recortada por el min-height:100svh de escritorio. */
 @media (max-width: 991.98px) {
   .sec.foto {
     display: block;
@@ -616,6 +687,9 @@ body::after {
 }
 .disco__viewport { overflow-x: auto; overflow-y: hidden; padding-block: 1.25rem 1rem; }
 .disco.is-auto .disco__viewport { overflow: hidden; }
+/* Igual que el marquee: el HTML repite .disco__group dos veces (una real
+   + una aria-hidden/inert) y java.js desliza el track en loop, frenando
+   al pasar el mouse o el foco por encima. */
 .disco__track { display: flex; width: max-content; will-change: transform; }
 .disco__group {
   --gap: clamp(1.25rem, 2.5vw, 2.5rem);
@@ -676,6 +750,9 @@ body::after {
   overflow: hidden;
   isolation: isolate;
 }
+/* .pogo__video (z-index:-2) y .pogo__overlay (z-index:-1) apilan video +
+   textura + velo oscuro detrás del texto, gracias a que .pogo ya tiene
+   isolation:isolate (crea su propio contexto de apilamiento). */
 .pogo__video {
   position: absolute;
   inset: 0;
@@ -750,6 +827,8 @@ body::after {
 .ok-fig { position: relative; margin: 0; }
 .ok-h2 { color: var(--acc); margin-bottom: clamp(1.5rem, 3vw, 2.5rem); overflow-wrap: break-word; }
 .ok-h3 { font-size: var(--t-xl); line-height: 1; margin-bottom: 1rem; }
+/* .ok-kicker: etiqueta corta con una rayita arriba, repetida como
+   "eyebrow" en todas las páginas internas antes de un título de bloque. */
 .ok-kicker {
   display: inline-block;
   margin-bottom: 1rem;
@@ -770,6 +849,9 @@ body::after {
 }
 
 /* Portada */
+/* .ok-hero apila, de atrás hacia adelante (z-index 0 a 4): imagen de fondo
+   (__bg), velo oscuro (::before), trama de puntos (__dots), grano
+   fotográfico (__grain) y, encima de todo, el contenido real. */
 .ok-hero {
   position: relative;
   min-height: 100svh;
@@ -831,6 +913,9 @@ body::after {
 .ok-hero .ok-h2 { margin-bottom: 1.25rem; }
 .ok-hero .ok-kicker { margin-bottom: 1rem; }
 
+/* Variante "máquina de escribir": ok.js tipea el texto letra por letra
+   (data-typewriter) y este cursor (::after) parpadea solo, con
+   @keyframes, sin que JS tenga que togglearlo a mano. */
 .ok-cita__txt.ok-cita__txt--loop {
   font-size: clamp(2.75rem, 5.8vw, 5.5rem);
   min-height: 3.2em;
@@ -849,8 +934,9 @@ body::after {
 
 
 
-
 /* Iconografía */
+/* Balanceo infinito (skew) para íconos sueltos; se desactiva más abajo
+   con prefers-reduced-motion. */
 .ok-alt {
   transform-origin: 0 100%;
   animation: ok-skew 8s ease-in-out infinite;
@@ -861,6 +947,10 @@ body::after {
 }
 @media (prefers-reduced-motion: reduce) { .ok-alt { animation: none; } }
 
+/* .ok-cover/.ok-dim/.ok-lens: la "lupa" de ok.js (data-lens). .ok-dim
+   oscurece la imagen entera y .ok-lens es el círculo que sigue al mouse,
+   mostrando sin oscurecer la zona recortada bajo el cursor. Ambas clases
+   las agrega/saca ok.js con .is-lens/.is-on. */
 .ok-cover {
   position: relative;
   z-index: 1001;
@@ -931,12 +1021,10 @@ body::after {
 @media (max-width: 991.98px) {
   .ok-sonidos { height: auto; }
   .ok-sonidos > .container-fluid,
-  .ok-sonidos .row,
-  .ok-sonidos__col,
-  .ok-sonidos__stack { height: auto; }
-  .ok-sonidos__col { display: block; }
+  .ok-sonidos .row { height: auto; }
+  .ok-sonidos__col { height: auto; display: block; }
   .ok-sonidos__title { margin-bottom: 2.5rem; }
-  .ok-sonidos__stack { gap: 2rem; }
+  .ok-sonidos__stack { height: auto; gap: 2rem; }
   .ok-sonidos .ok-flip { flex: none; height: 32rem; }
 }
 
@@ -1037,6 +1125,8 @@ body::after {
 .ok-cita--centro footer { margin-top: 2rem; }
 
 /* Cierre */
+/* .ok-cierre: navegación "anterior / siguiente" compartida, al final de
+   cada página interna (integrantes, créditos, identidad, etc). */
 .ok-cierre .container-fluid { display: flex; flex-direction: column; gap: 2.5rem; }
 .ok-cierre__link {
   font-family: var(--f-titulo);
@@ -1057,6 +1147,7 @@ body::after {
 /* =========================================================
    CONTACTO — formulario
    ========================================================= */
+/* Aviso informativo del formulario (distinto del mensaje de éxito, más abajo). */
 .alerta-pr {
   padding: 1rem 1.25rem;
   border-left: 4px solid var(--rojo);
@@ -1064,6 +1155,9 @@ body::after {
   color: var(--negro);
   font-weight: 600;
 }
+/* Inputs propios sobre el form nativo de Bootstrap: mismo HTML
+   (form-control/form-select) pero con otro aspecto -- bordes rectos,
+   sin redondeo, colores del proyecto en vez de los de Bootstrap. */
 .form-pr__label {
   display: block;
   margin-bottom: .5rem;
@@ -1097,6 +1191,8 @@ body::after {
 /* =========================================================
    INTEGRANTES (página interna)
    ========================================================= */
+/* .int-head/.int-head--tabs se usan siempre junto con .row de Bootstrap
+   (que ya aporta display:flex); acá solo se ajusta el align-items. */
 .int-head { align-items: flex-end; }
 .int-head--tabs { margin-bottom: clamp(3rem, 6vw, 5rem); }
 .int-h2-acc { color: var(--acc); }
@@ -1199,15 +1295,6 @@ body::after {
 .int-fila:hover .t-h3 { color: var(--acc); }
 .sec .int-fila .int-rol { margin: 1rem 0 0; }
 
-/* Cierre */
-.int-cierre {
-  display: flex;
-  align-items: center;
-  padding-block: clamp(6rem, 10vw, 10rem);
-}
-.int-cierre > .container-fluid { width: 100%; }
-.int-cierre .ok-cierre__link { font-size: clamp(2.25rem, 5vw, 5rem); }
-
 /* =========================================================
    CRÉDITOS (página interna)
    ========================================================= */
@@ -1222,6 +1309,7 @@ body::after {
   max-width: 46ch;
 }
 
+/* Igual que .int-head: pensada para ir siempre junto con .row de Bootstrap. */
 .cred-head {
   align-items: flex-end;
 }
@@ -1347,15 +1435,6 @@ body::after {
   max-width: 48ch;
 }
 
-/* Cierre */
-.cred-cierre {
-  display: flex;
-  align-items: center;
-  padding-block: clamp(6rem, 10vw, 10rem);
-}
-.cred-cierre > .container-fluid { width: 100%; }
-.cred-cierre .ok-cierre__link { font-size: clamp(2.25rem, 5vw, 5rem); }
-
 /* =========================================================
    IDENTIDAD E INFLUENCIA (página interna)
    ========================================================= */
@@ -1393,6 +1472,9 @@ body::after {
   position: relative;
   z-index: 2;
 }
+/* __bg (z-index 0) e __shade (z-index 1) apilan foto atenuada + velo
+   oscuro detrás del contenido (z-index 2), con isolation:isolate en el
+   contenedor para no interferir con el z-index de otras secciones. */
 .id-walter__bg {
   position: absolute;
   inset: 0;
@@ -1500,12 +1582,3 @@ body::after {
   font-weight: 600;
   color: var(--negro);
 }
-
-/* Cierre */
-.id-cierre {
-  display: flex;
-  align-items: center;
-  padding-block: clamp(6rem, 10vw, 10rem);
-}
-.id-cierre > .container-fluid { width: 100%; }
-.id-cierre .ok-cierre__link { font-size: clamp(2.25rem, 5vw, 5rem); }

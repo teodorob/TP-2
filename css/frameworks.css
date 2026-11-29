@@ -22,6 +22,8 @@ img.is-missing { opacity: 0; }
   --bs-navbar-nav-link-padding-x: .9rem;
 }
 .nav-pr .navbar-toggler { border: 0; padding: .5rem 0; box-shadow: none; }
+/* .collapsing: clase que agrega el JS de Bootstrap SOLO mientras dura la
+   animación de abrir/cerrar el menú en mobile; no está en nuestro HTML. */
 .nav-pr .collapsing { transition: height .7s var(--ease); }
 @media (max-width: 991.98px) {
   .nav-pr .navbar-collapse { padding-bottom: 1.25rem; }
@@ -42,7 +44,8 @@ img.is-missing { opacity: 0; }
   --bs-dropdown-item-padding-y: .6rem;
 }
 
-/* Bootstrap: tabs (componente de Destacadas) */
+/* Bootstrap: tabs (componente de Destacadas) -- .tab-pane y .fade son clases
+   propias de Bootstrap, agregadas por su JS al cambiar de pestaña. */
 .destacadas .tab-pane.fade { transition: opacity .8s var(--ease-out); }
 
 /* Bootstrap: estados de validación de formularios */
