@@ -95,12 +95,12 @@
 
         <!-- PORTADA + EL FENÓMENO CULTURAL DE LOS 90 · solapa base -->
         <header class="sec ok-hero" data-theme="negro" data-intro data-layer data-hold="40">
-            <!-- TODO: cuando subas una foto de archivo de los 90, agregar aquí:
-                 <img class="ok-hero__bg" src="img/archivo/....jpg" alt="" aria-hidden="true"> -->
+          
             <div class="ok-hero__dots" aria-hidden="true"></div>
             <div class="ok-grain" aria-hidden="true"></div>
             <div class="container-fluid">
                 <h1 class="t-titulo ok-hero__title">
+                    <!-- span (elemento inline): aísla el símbolo ® sin generar salto de línea; .misreg en style.css lo achica y eleva como superíndice -->
                     <span class="line"><span class="misreg" data-text="Los 90s" data-typewriter>Los 90s</span></span>
                 </h1>
 
@@ -141,8 +141,8 @@
                         <h2 class="t-titulo ok-sonidos__title" data-slide="left">La Escala de la Masividad</h2>
                     </div>
                     <div class="col-lg-6 ok-sonidos__col ps-lg-5">
-                        <div class="ok-sonidos__stack">
-                            <div class="ok-flip" data-flip tabindex="0">
+                        <div class="ok-sonidos__stack"><!-- Contenedor Flex en columna que apila las tarjetas con separación fluida (gap) entre sí -->
+                            <div class="ok-flip" data-flip tabindex="0"><!-- Escenario 3D exterior: .ok-flip da perspective: 1600px; tabindex="0" habilita foco con teclado; data-flip conecta con global.js -->
                                 <div class="ok-flip__inner">
                                     <div class="ok-flip__face ok-flip__front">
                                         <h3 class="t-titulo ok-h3">De los Clubes a los Estadios</h3>

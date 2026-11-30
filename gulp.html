@@ -126,10 +126,13 @@
         <!-- CITA · rojo · solapa · typewriter en loop -->
         <section class="sec ok-sec ok-solapa" data-theme="rojo" data-layer data-hold="40">
             <div class="container-fluid">
-                <blockquote class="ok-cita" data-reveal>
-                    <p class="t-titulo ok-cita__txt ok-cita__txt--loop" data-typewriter-loop>"Gulp! enfocaba un enemigo estético, biopolítico, intra-rockero: la Gran Bestia Pop, el establishment dentro del anti-establishment."</p>
-                    <footer class="t-lead">Análisis histórico sobre el debut discográfico de Patricio Rey</footer>
-                </blockquote>
+             <!-- Bloque de cita semántica en bloque; data-reveal activa su aparición animada al scrollear desde global.js -->
+<blockquote class="ok-cita" data-reveal>
+    <!-- Párrafo principal estilizado con Anton (.t-titulo); data-typewriter-loop dispara el efecto de escritura en bucle en global.js -->
+    <p class="t-titulo ok-cita__txt ok-cita__txt--loop" data-typewriter-loop>"Gulp! enfocaba un enemigo estético, biopolítico, intra-rockero: la Gran Bestia Pop, el establishment dentro del anti-establishment."</p>
+    <!-- Pie del contenedor blockquote: en HTML5 atribuye la fuente o contexto de la cita -->
+    <footer class="t-lead">Análisis histórico sobre el debut discográfico de Patricio Rey</footer>
+</blockquote>
             </div>
         </section>
 
@@ -146,7 +149,8 @@
                         </div>
                     </div>
                     <div class="col-lg-4 offset-lg-1">
-                        <figure class="ok-fig">
+                        <figure class="ok-fig"> <!--agrupa una imagen con su epígrafe como una unidad indivisible en lugar de usar un <div> genérico-->
+                            <!-- loading="lazy": carga diferida nativa de HTML5; descarga la imagen recién al acercarse en el scroll para optimizar la velocidad inicial -->
                             <img class="ok-cover" src="img/portadas/gulp.jpg" alt="Portada del álbum Gulp! (1985)" loading="lazy">
                             <figcaption>Portada original de Gulp!, diseñada por Ricardo "Rocambole" Cohen.</figcaption>
                         </figure>

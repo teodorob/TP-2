@@ -976,7 +976,7 @@ body::after {
 }
 .ok-sonidos > .container-fluid { height: 100%; }
 .ok-sonidos .row { height: 100%; }
-.ok-sonidos__col {
+.ok-sonidos__col { /* Columna derecha de la sección: centra las tarjetas en el eje vertical */
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -988,11 +988,11 @@ body::after {
   line-height: .9;
   color: var(--amarillo);
 }
-.ok-sonidos__stack {
+.ok-sonidos__stack {/* Pila vertical de tarjetas con separación adaptable */
   display: flex;
   flex-direction: column;
-  gap: clamp(1rem, 3svh, 2rem);
-  height: 100%;
+  gap: clamp(1rem, 3svh, 2rem);/* Separación fluida entre tarjetas según alto de pantalla */
+  height: 100%; /* Ocupa todo el alto disponible de la columna */
 }
 .ok-sonidos .ok-flip { flex: 1 1 0; height: auto; min-height: 0; }
 .ok-sonidos .ok-flip__front p { font-size: clamp(.9375rem, 1.05vw, 1.05rem); line-height: 1.5; }
@@ -1008,23 +1008,24 @@ body::after {
 
 /* Tarjetas postal con volteo 3D — SIN grid (bug de Safari con preserve-3d + display:grid) */
 .ok-flip {
-  perspective: 1600px;
+  perspective: 1600px; /* Define la profundidad 3D para que el giro tenga perspectiva real */
   -webkit-perspective: 1600px;
   cursor: pointer;
   width: 100%;
   height: 32rem;
 }
+/* Contenedor interno que ejecuta la rotación 3D */
 .ok-flip__inner {
-  position: relative;
+  position: relative; /* Referencia de posicionamiento para las caras absolutas */
   width: 100%;
   height: 100%;
-  transform-style: preserve-3d;
+  transform-style: preserve-3d; /* Mantiene frente y dorso en espacio 3D (no los aplasta en 2D) */
   -webkit-transform-style: preserve-3d;
-  transform: rotateY(0deg);
-  transition: transform 1.1s var(--ease-out);
-  will-change: transform;
+  transform: rotateY(0deg); /* Estado inicial: mirando de frente */
+  transition: transform 1.1s var(--ease-out); /* Suaviza el giro durante 1.1 segundos */
+  will-change: transform; /* Optimiza rendimiento avisando al navegador que va a rotar */
 }
-.ok-flip.is-flipped .ok-flip__inner { transform: rotateY(180deg); }
+.ok-flip.is-flipped .ok-flip__inner { transform: rotateY(180deg); }/* Estado activo: cuando JS agrega .is-flipped a .ok-flip, el contenedor interno gira 180° */
 .ok-flip__face {
   position: absolute;
   inset: 0;

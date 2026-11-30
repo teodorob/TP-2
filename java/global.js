@@ -591,9 +591,9 @@
   if (FINE) {
     /* Desktop/mouse: gira con hover */
     flipCards.forEach(card => {
-      card.addEventListener('pointerenter', () => card.classList.add('is-flipped'));
-      card.addEventListener('pointerleave', () => card.classList.remove('is-flipped'));
-      card.addEventListener('keydown', e => {
+      card.addEventListener('pointerenter', () => card.classList.add('is-flipped')); // Agrega .is-flipped al entrar el puntero (activa rotateY(180deg) en CSS)
+      card.addEventListener('pointerleave', () => card.classList.remove('is-flipped'));// Quita .is-flipped al salir el puntero y vuelve al frente
+      card.addEventListener('keydown', e => {// Accesibilidad por teclado: Enter o Espacio alternan la clase de giro
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.classList.toggle('is-flipped'); }
       });
     });
@@ -602,19 +602,23 @@
     flipCards.forEach(card => {
       card.addEventListener('click', () => card.classList.toggle('is-flipped'));
     });
-    // [ATENCIÓN DEFENSA]: IntersectionObserver es una API del navegador no
+    // [ATENCIÓN DEFENSA]: IntersectionObserver es una API nativa de algunos navegadores no
     // vista en clase. Se usa para detectar, de forma eficiente, cuándo
     // cada tarjeta pasa por la franja central de la pantalla mientras se
     // scrollea, sin tener que recalcular la posición de cada tarjeta en
-    // cada pixel de scroll "a mano". No se conoce una forma de lograr ese
-    // mismo resultado (detección continua y eficiente) con las
-    // herramientas básicas vistas en clase, así que se conserva intacta.
-    if ('IntersectionObserver' in window) {
-      const flipObserver = new IntersectionObserver(entries => {
-        entries.forEach(entry => entry.target.classList.toggle('is-flipped', entry.isIntersecting));
-      }, { rootMargin: '-42% 0px -42% 0px' });
-      flipCards.forEach(card => flipObserver.observe(card));
-    }
+    // cada pixel de scroll "a mano". Lo recomendó la IA para poder desarrollar 
+    // este mecanismo de manera correcta.
+  if ('IntersectionObserver' in window) { // Verifica que el navegador soporte la Web API nativa IntersectionObserver (integrada en window)
+    // Crea un observador asíncrono que detecta cuándo cada tarjeta cruza el centro de la pantalla sin sobrecargar el scroll
+    const flipObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        // entry.isIntersecting es true al entrar en la franja central y false al salir; toggle agrega o quita .is-flipped según ese booleano
+        entry.target.classList.toggle('is-flipped', entry.isIntersecting);
+      });
+    }, { rootMargin: '-42% 0px -42% 0px' }); // Recorta 42% arriba y 42% abajo: solo dispara en el 16% central de la pantalla
+
+    // Asigna el observador a cada tarjeta [data-flip]
+    flipCards.forEach(card => flipObserver.observe(card));
   }
 
   /* ---------- Volver arriba ---------- */
