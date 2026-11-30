@@ -14,7 +14,7 @@ Patricio Rey y sus Redonditos de Ricota (banda de rock argentina).
 
 ## Sitio publicado
 
-[PENDIENTE: completar con el link de GitHub Pages una vez activado]
+https://teodorob.github.io/TP-2/
 
 ## Tecnologías utilizadas
 
@@ -22,13 +22,13 @@ Patricio Rey y sus Redonditos de Ricota (banda de rock argentina).
 - CSS3 (variables personalizadas, sistema de temas por sección)
 - Bootstrap 5.3.3 (framework CSS)
 - JavaScript (vanilla)
-- GSAP 3 + ScrollTrigger + Lenis (librería JS — detalle en el PDF, Parte 4)
+- GSAP 3.15.1 + ScrollTrigger + Lenis (librería JS — detalle en el PDF, Parte 4)
 
 ## Funcionalidades principales
 
 - **Galería interactiva** (`rocambole.html`): tapas de discos con modal dinámico que muestra la historia de cada obra al hacer clic.
 - **Formulario de contacto con validación JS** (`contacto.html`): valida campos obligatorios, formato de email y longitudes mínimas/máximas, e informa los errores al usuario en tiempo real.
-- **Postales con volteo 3D** (funcionalidad adicional, en varias páginas internas): tarjetas que se dan vuelta al hacer clic para revelar información ampliada sobre discos, integrantes y hitos de la banda.
+- **Tarjetas con giro 3D** (`oktubre.html`, `noventas.html`): tarjetas que se dan vuelta al pasar el mouse, hacer clic o con teclado (Enter/Espacio) para revelar información ampliada sobre discos e invitados.
 
 ## Uso de Inteligencia Artificial
 
@@ -36,4 +36,4 @@ Se utilizó Claude (Anthropic) como asistente técnico durante el desarrollo: au
 
 ## Documentación del proyecto
 
-PDF completo: [PENDIENTE: agregar link una vez subido]
+PDF completo: [Documentación TP2 - Patricio Rey y sus Redonditos de Ricota.pdf](https://github.com/teodorob/TP-2/blob/main/Documentacio%CC%81n%20TP2%20-%20Patricio%20Rey%20y%20sus%20Redonditos%20de%20Ricota.pdf)
