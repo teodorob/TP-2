@@ -32,7 +32,7 @@ https://teodorob.github.io/TP-2/
 
 ## Uso de Inteligencia Artificial
 
-Se utilizó Claude (Anthropic) como asistente técnico durante el desarrollo: auditoría del proyecto contra la consigna, resolución de bugs puntuales de CSS/JS y organización de la documentación. Todo el código generado fue revisado, probado y comprendido por el equipo antes de incorporarlo. El detalle crítico de este uso está desarrollado en el PDF de documentación (Parte 5).
+Se utilizó Claude (pro) y Gemini (estudiantil) como asistente técnico durante el desarrollo: auditoría del proyecto contra la consigna, resolución de bugs puntuales de CSS/JS y organización de la documentación. Todo el código generado fue revisado, probado y comprendido por el equipo antes de incorporarlo. El detalle crítico de este uso está desarrollado en el PDF de documentación (Parte 5).
 
 ## Documentación del proyecto
 
