@@ -26,9 +26,7 @@
   //
   // El segundo parámetro es opcional: cuando se llama desde la primera
   // solapa, se le agrega además una condición de ScrollTrigger para que la
-  // animación arranque recién cuando la foto entra en pantalla. En clase
-  // no se vieron los parámetros con valor por defecto (foto, extra = {})
-  // ni el operador de propagación de objetos (...extra), así que acá se
+  // animación arranque recién cuando la foto entra en pantalla, acá se
   // resuelve armando el objeto de opciones a mano y agregándole la
   // condición de scroll sólo si se la indicó.
   function destapar(foto, configScrollTrigger) {
@@ -52,9 +50,7 @@
     }
 
     /* Resto de solapas: al mostrarse */
-    // getAttribute('data-bs-target') en vez de .dataset.bsTarget: en clase
-    // no se vio la propiedad .dataset, así que se usa el método
-    // getAttribute(), que sí hace exactamente lo mismo: leer el valor de
+    // getAttribute('data-bs-target'): leer el valor de
     // un atributo del HTML.
     $$('[data-tabs] [data-bs-toggle="tab"]').forEach(btn => {
       btn.addEventListener('shown.bs.tab', () => {
