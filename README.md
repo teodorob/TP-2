@@ -36,4 +36,4 @@ Se utilizó Claude (pro) y Gemini (estudiantil) como asistente técnico durante 
 
 ## Documentación del proyecto
 
-PDF completo: [Documentación TP2 - Patricio Rey y sus Redonditos de Ricota.pdf](https://github.com/teodorob/TP-2/blob/main/Documentacio%CC%81n%20TP2%20-%20Patricio%20Rey%20y%20sus%20Redonditos%20de%20Ricota.pdf)
+PDF completo: [Documentación TP2 - Patricio Rey y sus Redonditos de Ricota.pdf](https://github.com/teodorob/TP-2/blob/main/Documentaci%C3%B3n%20TP2%20-%20Patricio%20Rey%20y%20sus%20Redonditos%20de%20Ricota.pdf)
