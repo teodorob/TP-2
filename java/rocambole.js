@@ -44,11 +44,12 @@
   if (!PR.REDUCE) PR.$$('[data-typewriter-stay]').forEach(el => {
     let started = false;
     // [ATENCIÓN DEFENSA]: IntersectionObserver es una API del navegador no
-    // vista en clase. Se usa para detectar, de forma eficiente, el momento
+    a // vista en clase. Se usa para detectar, de forma eficiente, el momento
     // exacto en que esta cita entra en pantalla al scrollear, sin tener
     // que recalcular su posición "a mano" en cada evento de scroll. No se
     // conoce una forma de lograr ese mismo resultado con las herramientas
-    // básicas vistas en clase, así que se conserva intacta.
+    // básicas vistas en clase, así que se conserva intacta.Lo recomendó la IA 
+    // para desarrollar esta herramienta de forma correcta.
     const io = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting && !started) {
