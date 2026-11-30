@@ -39,12 +39,9 @@
   // La cita [data-typewriter-stay] se escribe sola, letra por letra,
   // apenas entra en pantalla, y a diferencia de la de las otras páginas
   // (ok-cita__txt--loop, en global.js) NO se borra: queda escrita.
-  PR.$$('[data-typewriter-stay]').forEach(el => {
-    const fullText = el.innerText.trim();
-    // Reutilizamos PR.REDUCE (calculado una sola vez en global.js) en vez
-    // de volver a consultar matchMedia acá.
-    if (PR.REDUCE) return;
-    el.innerText = '';
+  // Reutilizamos PR.REDUCE (calculado una sola vez en global.js) en vez
+  // de volver a consultar matchMedia acá.
+  if (!PR.REDUCE) PR.$$('[data-typewriter-stay]').forEach(el => {
     let started = false;
     // [ATENCIÓN DEFENSA]: IntersectionObserver es una API del navegador no
     // vista en clase. Se usa para detectar, de forma eficiente, el momento
@@ -56,6 +53,15 @@
       entries.forEach(entry => {
         if (entry.isIntersecting && !started) {
           started = true;
+          // El texto completo se lee acá adentro, recién cuando el
+          // párrafo ya entró en pantalla, y no apenas carga la página.
+          // innerText depende de cómo el navegador terminó de renderizar
+          // el elemento: leerlo demasiado temprano (antes de que termine
+          // de calcularse el layout de toda la página) puede devolver un
+          // texto vacío. Al leerlo recién en este evento, nos aseguramos
+          // de que el elemento ya está completamente renderizado.
+          const fullText = el.innerText.trim();
+          el.innerText = '';
           let i = 0;
           const timer = setInterval(() => {
             i++;

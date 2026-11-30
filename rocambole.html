@@ -450,41 +450,5 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
     <script src="java/global.js"></script>
     <script src="java/rocambole.js"></script>
-  <script>
-    const modalPortada = document.getElementById('modalPortada');
-    if (modalPortada) {
-      modalPortada.addEventListener('show.bs.modal', (e) => {
-        const btn = e.relatedTarget;
-        document.getElementById('modalPortadaTitulo').textContent = btn.getAttribute('data-titulo');
-        const img = document.getElementById('modalPortadaImg');
-        img.src = btn.getAttribute('data-img');
-        img.alt = btn.getAttribute('data-titulo');
-        document.getElementById('modalPortadaDesc').textContent = btn.getAttribute('data-desc');
-      });
-    }
-
-    // Efecto máquina de escribir permanente al entrar en pantalla
-    document.querySelectorAll('[data-typewriter-stay]').forEach((el) => {
-      const fullText = el.textContent.trim();
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      el.textContent = '';
-      let started = false;
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !started) {
-            started = true;
-            let i = 0;
-            const timer = setInterval(() => {
-              i++;
-              el.textContent = fullText.slice(0, i);
-              if (i >= fullText.length) clearInterval(timer);
-            }, 34);
-            io.disconnect();
-          }
-        });
-      }, { threshold: 0.35 });
-      io.observe(el);
-    });
-  </script>
 </body>
 </html>
