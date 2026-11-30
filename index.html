@@ -22,26 +22,21 @@
 
     <!-- CSS Personalizado -->
     <link rel="stylesheet" href="css/style.css">
-     <!-- CSS frameworks-->
-     <link rel="stylesheet" href="css/frameworks.css">
-    
+    <!-- CSS frameworks-->
+    <link rel="stylesheet" href="css/frameworks.css">
 </head>
 <body>
 
-    <!--patrón estándar de accesibilidad "skip link": alguien que navega con teclado puede,
-     con el primer Tab, saltar directo al <main id="contenido">
-     sin tener que pasar por todos los links-->
+    <!--patrón estándar de accesibilidad "skip link"-->
     <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
 
-    <!-- Cortina efecto de transición entre páginas
-     (clases propias)-->
+    <!-- Cortina efecto de transición entre páginas -->
     <div class="curtain" aria-hidden="true">
         <div class="curtain__layer curtain__layer--rojo"></div>
         <div class="curtain__layer curtain__layer--negro"><span class="curtain__label">Inicio</span></div>
     </div>
 
-    <!-- Navegación Principal
-     clases de Bootstrap que arman una barra de navegación fija arriba y de manera responsive -->
+    <!-- Navegación Principal -->
     <nav class="navbar navbar-expand-lg fixed-top nav-pr" data-bs-theme="dark">
         <div class="container-fluid">
             <a class="navbar-brand nav-pr__logo" href="index.html" data-label="Inicio">
@@ -105,17 +100,15 @@
         </div>
     </nav>
 
-    <main id="contenido"</main>>
+    <main id="contenido">
 
-        <!-- HERO · rojo / negro 
-         clases de diseño propio(style.css) menos sistema de grilla(bootstrap)-->
+        <!-- HERO · rojo / negro -->
         <header class="sec hero" data-theme="rojo" data-intro data-layer data-hold="40">
             <div class="container-fluid">
                 <h1 class="hero__title t-display" data-fit-box>
                     <span class="line"><span class="misreg" data-text="Patricio" data-fit>Patricio</span></span>
                     <span class="hero__row">
-                        <span class="hero__media" aria-hidden="true">
-                        </span>
+                        <span class="hero__media" aria-hidden="true"></span>
                         <span class="line"><span class="misreg" data-text="Rey">Rey</span></span>
                     </span>
                     <span class="hero__sub" data-intro-fade>y sus Redonditos de Ricota</span>
@@ -536,11 +529,8 @@
     <!-- Bootstrap 5 JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
     <!-- Animaciones -->
-     <!--(GSAP)base que usa global.js/index.js para animar cualquier cosa a mano (cortina/hero/timeline)-->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
-    <!--(GSAP)conecta las animaciones con el scroll-->
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
-    <!--(LENIS) reemplaza el scroll nativo del navegador por un scroll "suavizado"-->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
     <!--java que utilizan todas las pags-->
     <script src="java/global.js"></script>
