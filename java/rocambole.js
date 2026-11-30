@@ -1,10 +1,10 @@
 //* =========================================================
-   PATRICIO REY — rocambole.js (SOLO rocambole.html)
-   Modal con el detalle de cada tapa de disco + máquina de escribir que
-   se queda escrita al entrar en pantalla (variante propia de esta
-   página, distinta de la de loop infinito que usan las demás).
-   Requiere: global.js cargado antes (usa PR.REDUCE).
-   ========================================================= */
+//   PATRICIO REY — rocambole.js (SOLO rocambole.html)
+//   Modal con el detalle de cada tapa de disco + máquina de escribir que
+//  se queda escrita al entrar en pantalla (variante propia de esta
+//   página, distinta de la de loop infinito que usan las demás).
+//   Requiere: global.js cargado antes (usa PR.REDUCE).
+//  ========================================================= *//
 (() => {
   'use strict';
   const PR = window.PR;
@@ -43,7 +43,7 @@
   // de volver a consultar matchMedia acá.
   if (!PR.REDUCE) PR.$$('[data-typewriter-stay]').forEach(el => {
     let started = false;
-    // [ATENCIÓN DEFENSA]: IntersectionObserver es una API del navegador no
+    // IntersectionObserver es una API del navegador no
     // vista en clase. Se usa para detectar, de forma eficiente, el momento
     // exacto en que esta cita entra en pantalla al scrollear, sin tener
     // que recalcular su posición "a mano" en cada evento de scroll. No se
