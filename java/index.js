@@ -8,7 +8,11 @@
    ScrollTrigger.
    ========================================================= */
 (() => {
+  /*activa el modo estricto de js, para prevenir errores y pisadas de codigo 
+  (recomendado por la ia por la cantidad de archivos utilizados)*/
   'use strict';
+  /*toma el objeto creado y sbido a window previamente en el global.js 
+  para no tener que reescribir ccodigo inecesariamente*/
   const PR = window.PR;
   // Si no cargó GSAP, esta página no tiene las animaciones que necesita:
   // se corta acá la ejecución del resto del archivo. Reutilizamos
@@ -26,14 +30,11 @@
   const setOffset = PR.setOffset;
 
   /* ---------- Barra amarilla: bucle infinito continuo ---------- */
-  // [data-marquee] sólo existe en index.html. El "track" se desplaza de
+  // [data-marquee] El "track" se desplaza de
   // forma continua hacia la izquierda y, al llegar al final de una copia
   // del contenido, "salta" de nuevo al principio sin que se note el corte
   // (gsap.utils.wrap). La velocidad aumenta un poco según qué tan rápido
   // se esté scrolleando (lenis.velocity).
-  // [ATENCIÓN DEFENSA]: offsetWidth mide en píxeles reales el ancho ya
-  // dibujado del grupo de texto. No se vio en clase y no hay forma básica
-  // de reemplazarlo sin perder precisión.
   $$('[data-marquee]').forEach(m => {
     if (REDUCE) return;
     const track = $('.marquee__track', m);
@@ -52,7 +53,7 @@
   });
 
   /* ---------- Discografía: carrusel continuo que frena en hover ---------- */
-  // [data-carousel] sólo existe en index.html. Mismo bucle infinito que
+  // [data-carousel]  Mismo bucle infinito que
   // la barra amarilla, pero además se frena suavemente cuando el mouse
   // entra (o el foco de teclado llega) al carrusel, y retoma la velocidad
   // normal al salir.
@@ -80,7 +81,7 @@
   });
 
   /* ---------- Desfase de serigrafía ligado al scroll ---------- */
-  // [data-misreg-scroll] sólo existe en index.html: el desfase de la
+  // [data-misreg-scroll]: el desfase de la
   // serigrafía se va achicando a medida que el elemento aparece en
   // pantalla al hacer scroll. Reutiliza PR.setOffset (definido en
   // global.js) en vez de volver a escribir la misma función acá.
