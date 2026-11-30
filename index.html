@@ -28,9 +28,13 @@
 </head>
 <body>
 
+    <!--patrón estándar de accesibilidad "skip link": alguien que navega con teclado puede,
+     con el primer Tab, saltar directo al <main id="contenido">
+     sin tener que pasar por todos los links-->
     <a class="visually-hidden-focusable" href="#contenido">Saltar al contenido</a>
 
-    <!-- Cortina efecto de transición entre páginas-->
+    <!-- Cortina efecto de transición entre páginas
+     (clases propias)-->
     <div class="curtain" aria-hidden="true">
         <div class="curtain__layer curtain__layer--rojo"></div>
         <div class="curtain__layer curtain__layer--negro"><span class="curtain__label">Inicio</span></div>
@@ -101,18 +105,16 @@
         </div>
     </nav>
 
-    <main id="contenido">
+    <main id="contenido"</main>>
 
-        <!-- HERO · rojo / negro -->
+        <!-- HERO · rojo / negro 
+         clases de diseño propio(style.css) menos sistema de grilla(bootstrap)-->
         <header class="sec hero" data-theme="rojo" data-intro data-layer data-hold="40">
             <div class="container-fluid">
                 <h1 class="hero__title t-display" data-fit-box>
                     <span class="line"><span class="misreg" data-text="Patricio" data-fit>Patricio</span></span>
                     <span class="hero__row">
                         <span class="hero__media" aria-hidden="true">
-                            <video autoplay muted loop playsinline preload="metadata">
-                                <source src="assets/video/intro-redondos.mp4" type="video/mp4">
-                            </video>
                         </span>
                         <span class="line"><span class="misreg" data-text="Rey">Rey</span></span>
                     </span>

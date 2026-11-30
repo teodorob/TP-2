@@ -581,37 +581,6 @@
     img.addEventListener('pointerleave', () => dim.classList.remove('is-on'));
   });
 
-  /* ---------- Lupa de inspección sobre la tapa ---------- */
-  // Presente en gulp, oktubre y noventas. Dentro de las figuras marcadas
-  // [data-lens], al mover el mouse sobre la tapa aparece un círculo
-  // (.ok-lens) que muestra esa misma zona de la imagen ampliada (efecto
-  // lupa), siguiendo al puntero.
-  const LENS = 180;
-  const ZOOM = 2.2;
-  $$('[data-lens]').forEach(fig => {
-    const img = fig.querySelector('.ok-cover');
-    const lens = fig.querySelector('.ok-lens');
-    if (!img || !lens || !FINE) return;
-    // Las template strings (cadenas con comillas invertidas ` ` y ${ })
-    // sí se dieron en clase; permiten armar un texto insertando el valor
-    // de una variable adentro.
-    lens.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
-
-    const place = e => {
-      const r = img.getBoundingClientRect();
-      const x = e.clientX - r.left;
-      const y = e.clientY - r.top;
-      lens.style.left = `${x - LENS / 2}px`;
-      lens.style.top = `${y - LENS / 2}px`;
-      lens.style.backgroundSize = `${r.width * ZOOM}px ${r.height * ZOOM}px`;
-      lens.style.backgroundPosition = `${-(x * ZOOM - LENS / 2)}px ${-(y * ZOOM - LENS / 2)}px`;
-    };
-
-    img.addEventListener('pointerenter', e => { fig.classList.add('is-lens'); place(e); });
-    img.addEventListener('pointermove', place);
-    img.addEventListener('pointerleave', () => fig.classList.remove('is-lens'));
-  });
-
   /* ---------- Tarjetas postal con volteo 3D ---------- */
   // Presente en oktubre y noventas. Las tarjetas [data-flip] muestran su
   // cara trasera de dos formas distintas según el dispositivo: con mouse,

@@ -247,8 +247,7 @@ body::after {
 }
 
 /* 5. Navegación fija --------------------------------------- */
-/* Estética propia de la navbar de Bootstrap (ver también frameworks.css,
-   que define las variables --bs-navbar-/--bs-dropdown del componente). */
+/* Estética propia de la navbar de Bootstrap */
 .nav-pr {
   min-height: var(--nav-h);
   background: var(--negro);
@@ -310,8 +309,9 @@ body::after {
 }
 
 /* 6. Cortina de transición entre páginas -------------------- */
-/* Markup de pantalla completa que java.js anima (bloque D6 del script):
+/* java.js anima (bloque D6 del script):
    sube una franja al salir de una página y la baja al entrar a la siguiente. */
+ /*cubre toda la pantalla*/
 .curtain {
   position: fixed;
   inset: 0;
@@ -320,7 +320,9 @@ body::after {
   visibility: hidden;
 }
 .js .curtain { visibility: visible; }
+/*lo que comparten las dos franjas (la base)*/
 .curtain__layer { position: absolute; inset: 0; overflow: hidden; }
+/*franja roja (fondo cortina)*/
 .curtain__layer--rojo {
   background-color: var(--rojo);
   background-image: linear-gradient(color-mix(in srgb, var(--rojo) 40%, transparent), color-mix(in srgb, var(--rojo) 40%, transparent)), url("../img/texturapared.jpg");
@@ -328,6 +330,7 @@ body::after {
   background-position: center;
   background-blend-mode: normal, multiply;
 }
+/*franja negra (principio cortina)*/
 .curtain__layer--negro {
   display: flex;
   align-items: flex-end;
@@ -335,6 +338,7 @@ body::after {
   background: var(--negro);
   color: var(--crema);
 }
+/*texto de la pagina*/
 .curtain__label {
   display: block;
   font-family: var(--f-titulo);
@@ -368,15 +372,6 @@ body::after {
   background-size: 6px 6px;
   margin-block: .06em .1em;
   overflow: hidden;
-}
-.hero__media video {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  filter: grayscale(1) contrast(1.2);
-  mix-blend-mode: multiply;
 }
 .hero__sub {
   display: block;
@@ -973,23 +968,6 @@ body::after {
 }
 .ok-dim.is-on { opacity: 1; }
 
-.ok-fig.is-lens .ok-cover { transform: none; cursor: none; }
-.ok-lens {
-  position: absolute;
-  top: 0;
-  left: 0;
-  z-index: 1002;
-  width: 180px;
-  height: 180px;
-  border: 2px solid var(--negro);
-  border-radius: 50%;
-  background-color: var(--amarillo);
-  background-repeat: no-repeat;
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity .35s var(--ease-out);
-}
-.ok-fig.is-lens .ok-lens { opacity: 1; }
 
 /* Sonidos: fondo negro, título amarillo, todo en 100vh */
 .ok-sonidos {
